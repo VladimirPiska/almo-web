@@ -198,7 +198,7 @@ ul, ol { list-style: none; }
 .walk-row {
   --w: max(min(72vw, 1040px, 120svh), min(86vw, 340px));
   display: flex; column-gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
-  padding-inline: calc((100% - var(--w)) / 2); scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab;
+  padding-inline: calc((100% - var(--w)) / 2); scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab;
 }
 .walk-row::-webkit-scrollbar { display: none; }
 .walk-row::after { content: ""; flex: none; width: max(0px, calc((100% - var(--w)) / 2 - 12px)); }
@@ -206,11 +206,11 @@ ul, ol { list-style: none; }
 .walk-row figure { position: relative; flex: none; width: var(--w); aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: var(--surface); scroll-snap-align: center; opacity: 0.55; transition: opacity 500ms; }
 .walk-row figure.on { opacity: 1; }
 .walk-row img { object-fit: cover; pointer-events: none; }
-.walk-row figcaption { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; gap: 16px; padding: 90px clamp(16px, 3vw, 32px) clamp(16px, 3vw, 28px); color: #fff; background: linear-gradient(transparent, rgba(20,15,10,0.75)); opacity: 0; transition: opacity 400ms; }
-.walk-row figure.on figcaption { opacity: 1; }
+.walk-row figcaption { position: absolute; inset: auto 0 0 0; display: flex; align-items: flex-end; gap: 16px; padding: 140px clamp(18px, 3vw, 36px) clamp(18px, 3vw, 32px); color: #fff; background: linear-gradient(transparent, rgba(20,15,10,0.85) 55%); }
 .walk-row figcaption a { flex: none; padding: 12px 20px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
 .walk-row figcaption a:active { transform: scale(0.97); }
-.walk-row figcaption p { font-size: clamp(0.85rem, 1.3vw, 1.05rem); line-height: 1.35; }
+.walk-row figcaption p { font-size: clamp(0.95rem, 1.4vw, 1.1rem); line-height: 1.4; max-width: 56ch; }
+.walk-row figcaption strong { display: block; font-size: clamp(1.4rem, 2.8vw, 2.4rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 6px; }
 @media (max-width: 760px) {
   .walk-row figure { aspect-ratio: 3 / 4; }
   .walk-row figcaption { flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
