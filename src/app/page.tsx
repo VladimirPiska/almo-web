@@ -3,6 +3,7 @@ import InquiryForm from "./InquiryForm";
 import WhatList from "./WhatList";
 import Process from "./Process";
 import Gallery from "./Gallery";
+import AnchorScroll from "./AnchorScroll";
 
 const PHONE = "+420 605 832 038";
 const EMAIL = "info@almointerier.cz";
@@ -14,6 +15,7 @@ function Label({ children }: { children: React.ReactNode }) {
 export default function Page() {
   return (
     <>
+      <AnchorScroll />
       {/* Hero */}
       <header className="hero">
         <Image src="/img/k/hero.webp" alt="" fill priority sizes="100vw" className="hero-img" />
