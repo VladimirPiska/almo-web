@@ -198,7 +198,7 @@ ul, ol { list-style: none; }
 .walk-row {
   --w: max(min(72vw, 1040px, 120svh), min(86vw, 340px));
   display: flex; column-gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
-  padding-inline: calc((100% - var(--w)) / 2); scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab;
+  padding-inline: calc((100% - var(--w)) / 2); scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab;
 }
 .walk-row::-webkit-scrollbar { display: none; }
 .walk-row::after { content: ""; flex: none; width: max(0px, calc((100% - var(--w)) / 2 - 12px)); }

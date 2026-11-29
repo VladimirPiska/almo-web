@@ -74,8 +74,12 @@ export default function Gallery() {
     settle.current = window.setTimeout(() => {
       if (drag.current) return;
       const i = current();
-      if (i < N) row.current!.scrollLeft += N * stride();
-      else if (i >= 2 * N) row.current!.scrollLeft -= N * stride();
+      if (i >= N && i < 2 * N) return;
+      // skok o celou kopii: bez přichytávání, jinak s ním snap bojuje
+      const el = row.current!;
+      el.style.scrollSnapType = "none";
+      el.scrollLeft += (i < N ? N : -N) * stride();
+      el.style.scrollSnapType = "";
     }, 140);
   }
 
