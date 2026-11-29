@@ -118,7 +118,7 @@ export default function WhatList() {
         {lb && (
           <>
             <figure key={lb.photos[lb.i].src}>
-              <Image src={lb.photos[lb.i].src} alt={lb.photos[lb.i].alt} fill sizes="100vw" />
+              <Image src={lb.photos[lb.i].src} alt={lb.photos[lb.i].alt} fill priority sizes="(max-width: 1600px) 92vw, 1400px" />
             </figure>
             <p className="lb-cap">{lb.photos[lb.i].alt} <span>{lb.i + 1} / {lb.photos.length}</span></p>
             <button className="lb-btn lb-close" onClick={() => setLb(null)} aria-label="Zavřít">✕</button>
