@@ -84,7 +84,10 @@ export default function Process() {
     const el = track.current;
     if (!el || reduced()) return springTo(at);
     const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (LEAD + at * SPAN) * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+    const y = top + (LEAD + at * SPAN) * (el.offsetHeight - window.innerHeight);
+    // s plynulým rolováním (Polish.tsx) posouvat přes Lenis, ať se s ním nativní posun nepere
+    if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
   }
 
   const pos = (e: React.PointerEvent<HTMLDivElement>) => {

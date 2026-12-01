@@ -45,6 +45,7 @@ export default function Gallery() {
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
   const [held, setHeld] = useState(false);
+  const [all, setAll] = useState(false);
 
   const stride = () => {
     const r = row.current!;
@@ -162,8 +163,42 @@ export default function Gallery() {
         </button>
       </div>
       <p className="wrap carousel-all">
-        <a className="pill" href="https://almo-interier.cz/reference">Všechny reference <span aria-hidden>→</span></a>
+        <button className="pill" aria-expanded={all} aria-controls="vsechny-reference" onClick={() => setAll(!all)}>
+          {all ? "Skrýt reference" : `Všechny reference (${N})`} <span aria-hidden className={all ? "flip" : undefined}>↓</span>
+        </button>
       </p>
+
+      {/* Všechny reference přímo na stránce, obrázky se načtou až po rozbalení */}
+      {all && (
+        <ul id="vsechny-reference" className="wrap ref-grid">
+          {WORKS.map((w, i) => (
+            <li key={w.src} style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
+              <button
+                className="ref-photo"
+                aria-label={`Zobrazit v karuselu: ${w.title}`}
+                onClick={() => {
+                  setPlaying(false);
+                  // karusel přepnout hned, plynule posunout jen stránku (dvě plynulá posunutí naráz prohlížeč přeruší)
+                  const r = row.current!;
+                  r.scrollLeft = (index + i - active) * stride();
+                  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                  if (window.__lenis) window.__lenis.scrollTo(r, { offset: -(window.innerHeight - r.offsetHeight) / 2, duration: 1.1 });
+                  else r.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+                }}
+              >
+                <Image src={w.src} alt={w.alt} fill sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 320px" />
+              </button>
+              <p><strong>{w.title}</strong>{w.note}</p>
+              <a
+                href="#kontakt"
+                onClick={() => window.dispatchEvent(new CustomEvent("almo:inspirace", { detail: { title: w.title, src: w.src } }))}
+              >
+                Chci něco podobného →
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
